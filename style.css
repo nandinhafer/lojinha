@@ -1,0 +1,415 @@
+/* =================== VARIÁVEIS DE CORES =================== */
+:root {
+  --bg-color: #1A1428;
+  --text-color: #FFFFFF;
+  --secondary-text: #E0E0E0;
+  --primary-color: #6F52D5;
+  --secondary-color: #9B7DFF;
+  --accent-color: #B8A7FF;
+}
+
+body.light-mode {
+  --bg-color: #FFFFFF;
+  --text-color: #1A1428;
+  --secondary-text: #555555;
+  --primary-color: #9B7DFF;
+  --secondary-color: #6F52D5;
+  --accent-color: #B8A7FF;
+}
+
+/* =================== RESET E BASE =================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+  padding: 0;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* =================== GRADIENTE ANIMADO =================== */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =================== NAVBAR =================== */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(270deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+  background-size: 600% 600%;
+  animation: gradientMove 10s ease infinite;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: background 0.5s ease;
+}
+
+.logo img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: var(--secondary-color);
+  text-decoration: underline;
+}
+
+/* =================== SWITCH =================== */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 3.5em;
+  height: 2em;
+  margin-left: 15px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #28096b;
+  transition: 0.5s;
+  border-radius: 30px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 1.4em;
+  width: 1.4em;
+  border-radius: 50%;
+  left: 10%;
+  bottom: 15%;
+  background: #fff;
+  box-shadow: 0 0 5px rgba(0,0,0,0.3);
+  transition: 0.5s;
+}
+
+input:checked + .slider {
+  background-color: #522ba7;
+}
+
+input:checked + .slider:before {
+  transform: translateX(100%);
+}
+
+/* =================== MENU HAMBURGUER MOBILE =================== */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  height: 3px;
+  width: 25px;
+  background: var(--text-color);
+  margin: 4px 0;
+  border-radius: 2px;
+}
+
+/* =================== HEADER =================== */
+header {
+  text-align: center;
+  margin: 20px 0;
+  padding-top: 20px;
+}
+
+header h1 {
+  margin-bottom: 10px;
+  color: var(--secondary-color);
+  transition: color 0.5s ease;
+}
+
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* =================== BOTÕES =================== */
+.filter-btn {
+  padding: 8px 15px;
+  border: none;
+  background: linear-gradient(270deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+  background-size: 400% 400%;
+  color: var(--bg-color);
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  animation: gradientMove 8s ease infinite;
+}
+
+.filter-btn:hover {
+  color: var(--text-color);
+  transform: scale(1.05);
+}
+
+/* =================== CARDS =================== */
+/* =================== CARDS =================== */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 0 20px 40px;
+  flex: 1;
+}
+
+.card {
+  background: var(--bg-color);
+  border-radius: 10px;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.3);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.5s ease;
+}
+
+/* NOVO: container de imagens dentro do card */
+.card-images {
+  display: flex;
+  flex-wrap: wrap; /* Quebra linha se tiver muitas imagens */
+  gap: 5px;
+  padding: 10px;
+}
+
+.card-images img {
+  flex: 1 1 calc(50% - 5px); /* Duas imagens por linha */
+  max-width: calc(50% - 5px);
+  height: auto;
+  border-radius: 5px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card h2 {
+  font-size: 20px;
+  margin: 15px;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+.card p {
+  margin: 0 15px 15px;
+  color: var(--secondary-text);
+  transition: color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0px 10px 20px rgba(0,0,0,0.5);
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card:hover h2,
+.card:hover p {
+  color: var(--text-color);
+}
+/* From Uiverse.io by Gaurang7717 */ 
+.Btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition-duration: 0.3s;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.199);
+  background-color: #00d757;
+}
+
+.sign {
+  width: 100%;
+  transition-duration: 0.3s;
+  display: center;
+  align-items: center;
+  justify-content: center;
+}
+
+.sign svg {
+  width: 28px;
+  margin-left: 8px;
+}
+
+.sign svg path {
+  fill: white;
+}
+.text {
+  position: absolute;
+  right: 0%;
+  width: 0%;
+  opacity: 0;
+  color: white;
+  font-size: 1.2em;
+  font-weight: 600;
+  transition-duration: 0.3s;
+}
+
+.Btn:hover {
+  width: 150px;
+  border-radius: 40px;
+  transition-duration: 0.3s;
+}
+
+.Btn:hover .sign {
+  width: 30%;
+  transition-duration: 0.3s;
+  padding-left: 10px;
+}
+
+.Btn:hover .text {
+  opacity: 1;
+  width: 70%;
+  transition-duration: 0.3s;
+  padding-right: 10px;
+}
+.Btn:active {
+  transform: translate(2px, 2px);
+}
+
+/* =================== CONTEÚDO PÁGINAS INTERNAS =================== */
+.content {
+  padding: 40px 20px;
+  max-width: 800px;
+  margin: auto;
+}
+
+.content h1 {
+  margin-bottom: 20px;
+  color: var(--secondary-color);
+  transition: color 0.5s ease;
+}
+
+/* =================== FOOTER =================== */
+.footer {
+  background: linear-gradient(270deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+  background-size: 600% 600%;
+  animation: gradientMove 10s ease infinite;
+  color: var(--text-color);
+  text-align: center;
+  padding: 15px 10px;
+  margin-top: 30px;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+.footer .socials {
+  margin-top: 5px;
+}
+
+.footer .socials a {
+  color: var(--text-color);
+  text-decoration: none;
+  margin: 0 5px;
+  transition: color 0.3s ease;
+}
+
+.footer .socials a:hover {
+  color: var(--accent-color);
+}
+
+/* =================== MEDIA QUERIES =================== */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: linear-gradient(270deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+    background-size: 600% 600%;
+    animation: gradientMove 10s ease infinite;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    width: 200px;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .filter-buttons {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px;
+  }
+
+  .logo img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .filter-btn {
+    width: 100%;
+  }
+
+  .content {
+    padding: 20px 10px;
+  }
+
+  .card h2 {
+    font-size: 18px;
+  }
+
+  .card p {
+    font-size: 14px;
+  }
+}
